@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6c5ce7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Noclip AI">
+    <title>تسجيل الدخول - Noclip AI</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192x192.png">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- خلفية متحركة -->
+    <div class="animated-bg">
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+        <div class="floating-circle"></div>
+    </div>
+
+    <!-- زر الوضع الداكن العائم -->
+    <button class="floating-theme-toggle" id="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="login-container">
+        <div class="login-card">
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="robot-icon">
+                        <i class="fas fa-robot"></i>
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring delay-1"></div>
+                        <div class="pulse-ring delay-2"></div>
+                    </div>
+                    <h1>Noclip <span class="ai-text">AI</span></h1>
+                </div>
+            </div>
+
+            <div class="welcome-text">
+                <h2>مرحباً بك! 👋</h2>
+                <p class="subtitle">ادخل اسمك للبدء في المحادثة مع الذكاء الاصطناعي</p>
+            </div>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        placeholder="أدخل اسمك هنا" 
+                        required
+                        autocomplete="off"
+                        maxlength="50"
+                    >
+                    <div class="input-border"></div>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span>ابدأ المحادثة</span>
+                    <i class="fas fa-arrow-left"></i>
+                    <div class="btn-glow"></div>
+                </button>
+            </form>
+            
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <span>ذكاء متقدم</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <span>تحليل الصور</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <span>متعدد اللغات</span>
+                </div>
+            </div>
+
+            <div class="footer-text">
+                <p>Powered by <strong>Noclip ai</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('login-form');
+        const usernameInput = document.getElementById('username');
+        const themeToggle = document.getElementById('theme-toggle');
+
+        // تحميل الوضع الداكن المحفوظ
+        function initTheme() {
+            const savedDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (savedDarkMode) {
+                document.body.classList.add('dark-theme');
+                themeToggle.querySelector('i').className = 'fas fa-sun';
+            }
+        }
+
+        // تبديل الوضع الداكن
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const isDarkMode = document.body.classList.contains('dark-theme');
+            localStorage.setItem('darkMode', isDarkMode);
+            
+            const icon = themeToggle.querySelector('i');
+            icon.className = isDarkMode ? 'fas fa-sun' : 'fas fa-moon';
+            
+            // تأثير بصري
+            themeToggle.style.transform = 'scale(0.8) rotate(360deg)';
+            setTimeout(() => {
+                themeToggle.style.transform = 'scale(1) rotate(0deg)';
+            }, 300);
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = usernameInput.value.trim();
+            
+            if (username) {
+                // حفظ البيانات
+                localStorage.setItem('username', username);
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                // تأثير الانتقال
+                document.querySelector('.login-card').style.transform = 'scale(0.9)';
+                document.querySelector('.login-card').style.opacity = '0';
+                
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 300);
+            }
+        });
+
+        // إذا كان المستخدم مسجل دخول مسبقاً، انتقل للصفحة الرئيسية
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            window.location.href = '/';
+        }
+
+        // تهيئة الموضوع
+        initTheme();
+
+        // تأثير على حقل الإدخال
+        usernameInput.addEventListener('focus', () => {
+            usernameInput.parentElement.classList.add('focused');
+        });
+
+        usernameInput.addEventListener('blur', () => {
+            if (!usernameInput.value) {
+                usernameInput.parentElement.classList.remove('focused');
+            }
+        });
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('Service Worker registered successfully:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

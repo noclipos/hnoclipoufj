@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6c5ce7">
+    <title id="page-title">الإعدادات</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'IBM Plex Sans Arabic', 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .settings-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 30px;
+            background: var(--chat-bg);
+            border-radius: 24px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .settings-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .settings-header h1 {
+            font-size: 32px;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .back-btn {
+            padding: 14px 28px;
+            background: var(--gradient-bg);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .setting-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: var(--bg-color);
+            border-radius: 15px;
+            border: 2px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .setting-section:hover {
+            border-color: var(--primary-color);
+        }
+
+        .setting-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .setting-item {
+            margin-bottom: 20px;
+        }
+
+        .setting-item label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .setting-item select,
+        .setting-item input[type="range"],
+        .setting-item input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: var(--chat-bg);
+            color: var(--text-color);
+            font-size: 16px;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .setting-item select:focus,
+        .setting-item input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .range-value {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 5px 15px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .setting-description {
+            font-size: 14px;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-top: 8px;
+        }
+
+        .model-card {
+            padding: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .model-card:hover {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(139, 92, 246, 0.05));
+        }
+
+        .model-card.selected {
+            border-color: var(--primary-color);
+            background: var(--gradient-bg);
+            color: white;
+        }
+
+        .model-card.selected .model-info p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .model-icon {
+            font-size: 32px;
+        }
+
+        .model-info h4 {
+            margin-bottom: 5px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .model-info p {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .save-btn, .logout-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient-bg);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .save-btn:hover, .logout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .logout-btn:hover {
+            box-shadow: 0 6px 25px rgba(239, 68, 68, 0.5);
+        }
+
+        .feature-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: var(--chat-bg);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .feature-toggle:hover {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(139, 92, 246, 0.05));
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 30px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+
+        @media (max-width: 768px) {
+            .settings-container {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .settings-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="settings-container">
+        <div class="settings-header">
+            <h1><i class="fas fa-cog"></i> <span id="settings-title">الإعدادات</span></h1>
+            <button class="back-btn" onclick="window.location.href='/'">
+                <i class="fas fa-arrow-right"></i>
+                <span id="back-text">رجوع</span>
+            </button>
+        </div>
+
+        <div class="setting-section">
+            <h3><i class="fas fa-robot"></i> <span id="ai-model-title">نموذج الذكاء الاصطناعي</span></h3>
+            <div id="models-container">
+                <div class="model-card" data-model="noclip-mode">
+                    <div class="model-icon">🚀</div>
+                    <div class="model-info">
+                        <h4 id="noclip-mode-title">وضع ذكاء (Gemini + Deepseek)</h4>
+                        <p id="noclip-mode-desc">استخدام النموذجين معاً للحصول على أفضل النتائج</p>
+                    </div>
+                </div>
+                <div class="model-card selected" data-model="gemini">
+                    <div class="model-icon">🤖</div>
+                    <div class="model-info">
+                        <h4>Gemini 2.0 Flash</h4>
+                        <p id="gemini-desc">سريع ومتطور - يدعم تحليل الصور والنصوص</p>
+                    </div>
+                </div>
+                <div class="model-card" data-model="deepseek-chat">
+                    <div class="model-icon">⚡</div>
+                    <div class="model-info">
+                        <h4>Deepseek Chat V3.2</h4>
+                        <p id="deepseek-chat-desc">اقتصادي وسريع - مناسب للمحادثات العامة</p>
+                    </div>
+                </div>
+                <div class="model-card" data-model="deepseek-reasoner">
+                    <div class="model-icon">🧠</div>
+                    <div class="model-info">
+                        <h4>Deepseek R1 (Reasoning)</h4>
+                        <p id="deepseek-reasoner-desc">متخصص في التفكير المنطقي والمسائل المعقدة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="setting-section">
+            <h3><i class="fas fa-sliders-h"></i> <span id="advanced-settings-title">إعدادات متقدمة</span></h3>
+            
+            <div class="setting-item">
+                <label id="system-mode-label">وضع النظام</label>
+                <select id="system-mode">
+                    <option value="default" id="general-mode">وضع عام (افتراضي)</option>
+                    <option value="coding" id="coding-mode">وضع البرمجة (للأكواد)</option>
+                </select>
+                <p class="setting-description" id="system-mode-desc">اختر الوضع المناسب لاستخدامك</p>
+            </div>
+
+            <div class="setting-item">
+                <label id="temperature-label">درجة الإبداعية (Temperature)</label>
+                <span class="range-value" id="temp-value">0.7</span>
+                <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+                <p class="setting-description" id="temperature-desc">0 = إجابات دقيقة ومتسقة | 2 = إجابات إبداعية ومتنوعة</p>
+            </div>
+
+            <div class="setting-item">
+                <label id="max-tokens-label">الحد الأقصى للكلمات</label>
+                <span class="range-value" id="tokens-value">2048</span>
+                <input type="range" id="max-tokens" min="512" max="8192" step="256" value="2048">
+                <p class="setting-description" id="max-tokens-desc">عدد الكلمات التقريبي في الإجابة</p>
+            </div>
+        </div>
+
+        <div class="setting-section">
+            <h3><i class="fas fa-globe"></i> <span id="language-title">اللغة والسمة</span></h3>
+            
+            <div class="setting-item">
+                <label id="language-label">اللغة</label>
+                <select id="language-select">
+                    <option value="ar" id="arabic">العربية</option>
+                    <option value="en" id="english">English</option>
+                    <option value="fr" id="french">Français</option>
+                </select>
+            </div>
+
+            <div class="feature-toggle">
+                <div>
+                    <strong id="dark-mode-label">الوضع الداكن</strong>
+                    <p class="setting-description" id="dark-mode-desc">تبديل بين الوضع الفاتح والداكن</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="dark-mode-toggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="setting-section">
+            <h3><i class="fas fa-magic"></i> <span id="features-title">الميزات</span></h3>
+            
+            <div class="feature-toggle">
+                <div>
+                    <strong id="image-support-label">دعم الصور</strong>
+                    <p class="setting-description" id="image-support-desc">إرسال وتحليل الصور (Gemini فقط)</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="image-support" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="feature-toggle">
+                <div>
+                    <strong id="sound-effects-label">الأصوات التفاعلية</strong>
+                    <p class="setting-description" id="sound-effects-desc">تشغيل أصوات عند الإجراءات</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="sound-effects" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="feature-toggle">
+                <div>
+                    <strong id="auto-save-label">الحفظ التلقائي</strong>
+                    <p class="setting-description" id="auto-save-desc">حفظ المحادثات تلقائياً</p>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="auto-save" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <button class="save-btn" id="save-settings">
+            <i class="fas fa-save"></i>
+            <span id="save-btn-text">حفظ الإعدادات</span>
+        </button>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="common.js"></script>
+    <script>
+        // التهيئة تتم في common.js
+        const savedDarkMode = localStorage.getItem('darkMode') === 'true';
+        if (savedDarkMode) {
+            document.getElementById('dark-mode-toggle').checked = true;
+        }
+        
+        const currentLanguage = localStorage.getItem('language') || 'ar';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSettings();
+            
+            // اختيار النموذج
+            document.querySelectorAll('.model-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    document.querySelectorAll('.model-card').forEach(c => c.classList.remove('selected'));
+                    card.classList.add('selected');
+                });
+            });
+
+            // تحديث قيم الـ range
+            const tempRange = document.getElementById('temperature');
+            const tempValue = document.getElementById('temp-value');
+            tempRange.addEventListener('input', () => {
+                tempValue.textContent = tempRange.value;
+            });
+
+            const tokensRange = document.getElementById('max-tokens');
+            const tokensValue = document.getElementById('tokens-value');
+            tokensRange.addEventListener('input', () => {
+                tokensValue.textContent = tokensRange.value;
+            });
+
+            // تبديل الوضع المظلم
+            document.getElementById('dark-mode-toggle').addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    document.body.classList.add('dark-theme');
+                } else {
+                    document.body.classList.remove('dark-theme');
+                }
+            });
+
+            // تبديل اللغة
+            document.getElementById('language-select').addEventListener('change', () => {
+                updateUITexts();
+            });
+
+            // حفظ الإعدادات
+            document.getElementById('save-settings').addEventListener('click', saveSettings);
+        });
+
+        function loadSettings() {
+            const settings = JSON.parse(localStorage.getItem('aiSettings') || '{}');
+            
+            if (settings.model) {
+                document.querySelectorAll('.model-card').forEach(card => {
+                    card.classList.remove('selected');
+                    if (card.dataset.model === settings.model) {
+                        card.classList.add('selected');
+                    }
+                });
+            }
+
+            if (settings.systemMode) {
+                document.getElementById('system-mode').value = settings.systemMode;
+            }
+
+            if (settings.temperature !== undefined) {
+                document.getElementById('temperature').value = settings.temperature;
+                document.getElementById('temp-value').textContent = settings.temperature;
+            }
+
+            if (settings.maxTokens) {
+                document.getElementById('max-tokens').value = settings.maxTokens;
+                document.getElementById('tokens-value').textContent = settings.maxTokens;
+            }
+
+            if (settings.imageSupport !== undefined) {
+                document.getElementById('image-support').checked = settings.imageSupport;
+            }
+
+            if (settings.soundEffects !== undefined) {
+                document.getElementById('sound-effects').checked = settings.soundEffects;
+            }
+
+            if (settings.autoSave !== undefined) {
+                document.getElementById('auto-save').checked = settings.autoSave;
+            }
+
+            // تحميل اللغة وتطبيق الترجمات
+            const language = localStorage.getItem('language') || 'ar';
+            document.getElementById('language-select').value = language;
+            
+            // تطبيق الترجمات مباشرة
+            updateUITexts();
+        }
+
+        function saveSettings() {
+            const selectedModel = document.querySelector('.model-card.selected');
+            const language = document.getElementById('language-select').value;
+            const darkMode = document.getElementById('dark-mode-toggle').checked;
+            
+            const settings = {
+                model: selectedModel ? selectedModel.dataset.model : 'gemini',
+                systemMode: document.getElementById('system-mode').value,
+                temperature: parseFloat(document.getElementById('temperature').value),
+                maxTokens: parseInt(document.getElementById('max-tokens').value),
+                imageSupport: document.getElementById('image-support').checked,
+                soundEffects: document.getElementById('sound-effects').checked,
+                autoSave: document.getElementById('auto-save').checked
+            };
+
+            localStorage.setItem('aiSettings', JSON.stringify(settings));
+            localStorage.setItem('language', language);
+            localStorage.setItem('darkMode', darkMode);
+            
+            const lang = translations[language];
+            alert(lang.settings.saveSuccess);
+            
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 1000);
+        }
+
+        function logout() {
+            const language = localStorage.getItem('language') || 'ar';
+            const lang = translations[language];
+            
+            if (confirm(lang.settings.logoutConfirm)) {
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+                window.location.href = '/login.html';
+            }
+        }
+
+        function updateUITexts() {
+            const language = localStorage.getItem('language') || 'ar';
+            const lang = translations[language];
+            
+            // تحديث قائمة اللغة إذا لم تكن محدثة
+            const languageSelect = document.getElementById('language-select');
+            if (languageSelect && languageSelect.value !== language) {
+                languageSelect.value = language;
+            }
+            
+            if (!lang || !lang.settings) return;
+
+            document.documentElement.lang = language;
+            document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+
+            // تحديث النصوص
+            document.getElementById('page-title').textContent = lang.settings.title + ' - Noclip ai';
+            document.getElementById('settings-title').textContent = lang.settings.title;
+            document.getElementById('back-text').textContent = lang.settings.back;
+            document.getElementById('ai-model-title').textContent = lang.settings.aiModel;
+            document.getElementById('noclip-mode-title').textContent = lang.settings.noclipMode;
+            document.getElementById('noclip-mode-desc').textContent = lang.settings.noclipModeDesc;
+            document.getElementById('gemini-desc').textContent = lang.settings.geminiDesc;
+            document.getElementById('deepseek-chat-desc').textContent = lang.settings.deepseekChatDesc;
+            document.getElementById('deepseek-reasoner-desc').textContent = lang.settings.deepseekReasonerDesc;
+            document.getElementById('advanced-settings-title').textContent = lang.settings.advancedSettings;
+            document.getElementById('system-mode-label').textContent = lang.settings.systemMode;
+            document.getElementById('general-mode').textContent = lang.settings.generalMode;
+            document.getElementById('coding-mode').textContent = lang.settings.codingMode;
+            document.getElementById('temperature-label').textContent = lang.settings.temperature;
+            document.getElementById('temperature-desc').textContent = lang.settings.temperatureDesc;
+            document.getElementById('max-tokens-label').textContent = lang.settings.maxTokens;
+            document.getElementById('max-tokens-desc').textContent = lang.settings.maxTokensDesc;
+            document.getElementById('language-title').textContent = lang.settings.language;
+            document.getElementById('language-label').textContent = lang.settings.language;
+            document.getElementById('arabic').textContent = lang.settings.arabic;
+            document.getElementById('english').textContent = lang.settings.english;
+            document.getElementById('french').textContent = lang.settings.french;
+            document.getElementById('dark-mode-label').textContent = lang.settings.theme;
+            document.getElementById('dark-mode-desc').textContent = lang.settings.darkTheme + ' / ' + lang.settings.lightTheme;
+            document.getElementById('features-title').textContent = lang.settings.features;
+            document.getElementById('image-support-label').textContent = lang.settings.imageSupport;
+            document.getElementById('image-support-desc').textContent = lang.settings.imageSupportDesc;
+            document.getElementById('sound-effects-label').textContent = lang.settings.soundEffects;
+            document.getElementById('sound-effects-desc').textContent = lang.settings.soundEffectsDesc;
+            document.getElementById('auto-save-label').textContent = lang.settings.autoSave;
+            document.getElementById('auto-save-desc').textContent = lang.settings.autoSaveDesc;
+            document.getElementById('save-btn-text').textContent = lang.settings.save;
+            document.getElementById('logout-btn-text').textContent = lang.settings.logout;
+        }
+    </script>
+</body>
+</html>
